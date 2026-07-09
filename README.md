@@ -1,70 +1,183 @@
-# Getting Started with Create React App
+# AI First CRM – Healthcare Professional Interaction Management
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Overview
 
-## Available Scripts
+AI First CRM is an AI-powered Healthcare CRM application that helps Medical Representatives log and manage Healthcare Professional (HCP) interactions.
 
-In the project directory, you can run:
+The application uses Groq LLM and LangGraph to extract structured information from natural language conversations, automatically fills the interaction form, stores records in PostgreSQL, and displays interaction history.
 
-### `npm start`
+---
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Features
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- AI-powered interaction logging
+- Automatic extraction of interaction details
+- Structured interaction form
+- Save interactions to PostgreSQL
+- View interaction history
+- React + Redux frontend
+- FastAPI backend
+- Groq LLM integration
+- LangGraph workflow
 
-### `npm test`
+---
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Tech Stack
 
-### `npm run build`
+### Frontend
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- React.js
+- Redux Toolkit
+- React Router
+- Axios
+- Tailwind CSS
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Backend
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- FastAPI
+- SQLAlchemy
+- PostgreSQL
+- LangGraph
+- Groq API
+- Pydantic
 
-### `npm run eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Project Structure
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```
+chatbot/
+│
+├── backend/
+│   ├── app/
+│   ├── requirements.txt
+│   └── ...
+│
+├── src/
+├── public/
+├── package.json
+├── README.md
+└── .gitignore
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+---
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Frontend Setup
 
-## Learn More
+Install dependencies:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```bash
+npm install
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Start the React application:
 
-### Code Splitting
+```bash
+npm start
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Frontend runs at:
 
-### Analyzing the Bundle Size
+```
+http://localhost:3000
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+---
 
-### Making a Progressive Web App
+## Backend Setup
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+Navigate to the backend directory:
 
-### Advanced Configuration
+```bash
+cd backend
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Create a virtual environment:
 
-### Deployment
+```bash
+python -m venv venv
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+Activate the virtual environment (Windows):
 
-### `npm run build` fails to minify
+```bash
+venv\Scripts\activate
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Install Python dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Create a `.env` file inside the `backend` folder:
+
+```env
+GROQ_API_KEY=YOUR_GROQ_API_KEY
+DATABASE_URL=YOUR_DATABASE_URL
+```
+
+Start the FastAPI server:
+
+```bash
+uvicorn app.main:app --reload
+```
+
+Backend runs at:
+
+```
+http://127.0.0.1:8000
+```
+
+Swagger API documentation:
+
+```
+http://127.0.0.1:8000/docs
+```
+
+---
+
+## Application Workflow
+
+```
+User
+   ↓
+AI Chat Assistant
+   ↓
+Groq LLM
+   ↓
+LangGraph
+   ↓
+Extract Interaction Details
+   ↓
+Auto Fill Interaction Form
+   ↓
+Save to PostgreSQL
+   ↓
+View Interaction History
+```
+
+---
+
+## API Endpoints
+
+### Extract Interaction
+
+```
+POST /interaction/chat
+```
+
+### Save Interaction
+
+```
+POST /interaction/save
+```
+
+### View Interaction History
+
+```
+GET /interaction/history
+```
+
+---
+
